@@ -1,0 +1,15 @@
+# Protect admin directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Careline%20Website/Careline-Website/admin/
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(php|inc|conf)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+

@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./*.html,js,php'],
+  content: ['./**/*.{html,js,php}'],
   purge: [],
   darkMode: false, // or 'media' or 'class'
   theme: {
@@ -11,13 +11,16 @@ module.exports = {
     },  
     extend: {
       colors:{
-        renovaBlue: 'hsl(259, 73%, 28%)',
-        renovaGreen: 'hsl(70, 93%, 44%)',
-        renovaWhite: 'hsl(0, 0%, 85%)',
-        renovaBrightBlue: 'hsl(259, 80%, 39%)',
+        carelineBlue: 'hsl(259, 73%, 28%)',
+        carelineBrightBlue: 'hsl(259, 73%, 35%)',
+        carelineGreen: 'hsl(168, 100%, 42%)',
+        carelineGradientGreen: 'hsl(168, 60%, 42%)',
+        carelineBrightGreen: 'hsl(168, 100%, 47%)',
+        carelineWhite: 'hsl(0, 0%, 85%)',
+        carelinePaleWhite: 'hsla(0, 0%, 85%, 0.6)',
       },
       backgroundImage: {
-        'renova-gradient': 'linear-gradient(90deg, var(--tw-gradient-stops))',
+        'careline-gradient': 'linear-gradient(90deg, var(--tw-gradient-stops))',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
