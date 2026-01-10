@@ -4,6 +4,9 @@
     RewriteBase /Careline%20Website/Careline-Website/admin/
 </IfModule>
 
+# Custom 404 Error Page for admin
+ErrorDocument 404 /Careline%20Website/Careline-Website/404.php
+
 # Prevent directory listing
 Options -Indexes
 

@@ -7,8 +7,12 @@ $host = $_SERVER['HTTP_HOST'];
 $scriptPath = dirname(dirname($_SERVER['SCRIPT_NAME']));
 define('BASE_URL', $protocol . '://' . $host . $scriptPath . '/');
 define('ADMIN_URL', BASE_URL . 'admin/');
-define('UPLOAD_PATH', dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR);
-define('UPLOAD_URL', ADMIN_URL . 'uploads/');
+// Upload path - save to root images folder for frontend access
+// From admin/config/config.php, __DIR__ is admin/config/, so dirname(dirname(__DIR__)) is project root
+$rootPath = dirname(dirname(__DIR__));
+define('UPLOAD_PATH', $rootPath . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR);
+// URL path relative to root for frontend access (accessible from website root)
+define('UPLOAD_URL', 'images/');
 
 // Include database configuration
 require_once __DIR__ . '/database.php';

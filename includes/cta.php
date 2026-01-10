@@ -31,19 +31,21 @@ if (empty($ctaContent) && $pageName !== 'home') {
     ></div>
 
     <div class="relative z-10 flex flex-col h-full w-full">
-      <div class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-32">
-        <h1 class="text-5xl font-bold text-white text-center md:text-left">
-          <?php echo htmlspecialchars($ctaContent['title'] ?? 'Your next delivery done right'); ?>
-        </h1>
-        <p class="text-white text-center md:text-left">
-          <?php echo htmlspecialchars($ctaContent['description'] ?? 'Whether it\'s across town or across Malawi, we\'re here to deliver your packages with care, speed, and security because every delivery deserves attention, and every customer deserves peace of mind.'); ?>
-        </p>
-        <div class="flex gap-10 justify-center md:justify-start">
-          <a
-            class="bg-carelineGreen rounded-full py-4 text-center text-white w-42 font-semibold hover:bg-carelineBrightGreen transition-colors duration-300"
-            href="contact.php"
-            ><?php echo htmlspecialchars($ctaContent['button_text'] ?? 'Contact Us'); ?></a
-          >
+      <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
+        <div class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-32">
+          <h1 class="text-5xl font-bold text-white text-center md:text-left">
+            <?php echo htmlspecialchars($ctaContent['title'] ?? 'Your next delivery done right'); ?>
+          </h1>
+          <p class="text-white text-center md:text-left">
+            <?php echo htmlspecialchars($ctaContent['description'] ?? 'Whether it\'s across town or across Malawi, we\'re here to deliver your packages with care, speed, and security because every delivery deserves attention, and every customer deserves peace of mind.'); ?>
+          </p>
+          <div class="flex gap-10 justify-center md:justify-start">
+            <a
+              class="bg-carelineGreen rounded-full py-4 text-center text-white w-42 font-semibold hover:bg-carelineBrightGreen transition-colors duration-300"
+              href="contact.php"
+              ><?php echo htmlspecialchars($ctaContent['button_text'] ?? 'Contact Us'); ?></a
+            >
+          </div>
         </div>
       </div>
     </div>

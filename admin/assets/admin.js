@@ -86,50 +86,102 @@ let cardCounter = 0;
 
 function addCard(sectionName, sectionId) {
     const container = document.getElementById(sectionName + '-cards-container');
-    if (!container) return;
+    if (!container) {
+        console.error('Container not found:', sectionName + '-cards-container');
+        return;
+    }
     
     cardCounter++;
-    const cardId = 'card_' + Date.now() + '_' + cardCounter;
+    const cardId = 'new_' + Date.now() + '_' + cardCounter;
+    const cardIndex = container.querySelectorAll('.card-item').length + 1;
     
-    const cardHtml = `
-        <div class="card-item border border-gray-300 rounded-lg p-4 bg-gray-50" data-card-id="${cardId}">
+    // Check if this is testimonials section - use different structure
+    const isTestimonials = sectionName === 'testimonials';
+    
+    let cardHtml;
+    if (isTestimonials) {
+        // Testimonials structure: Image, Customer Name, Position, Description
+        cardHtml = `
+        <div class="card-item border border-carelineGreen rounded-lg p-4 bg-carelinePaleWhite" data-card-id="${cardId}">
             <div class="flex justify-between items-center mb-4">
-                <h4 class="font-semibold text-gray-700">Card ${cardCounter}</h4>
-                <button type="button" onclick="removeCard('${cardId}')" class="text-red-600 hover:text-red-800">
+                <h4 class="font-semibold text-carelineBlue">Testimonial ${cardIndex}</h4>
+                <button type="button" onclick="removeCard('${cardId}')" class="bg-carelineGreen hover:bg-carelineBrightGreen text-white px-3 py-1 rounded text-sm transition-colors">
                     Remove
                 </button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Title</label>
-                    <input type="text" name="cards[${cardId}][title]" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Customer Image</label>
+                    <input type="text" name="cards[${cardId}][image]" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                    <button type="button" onclick="uploadImage('cards[${cardId}][image]')" 
+                            class="mt-2 text-sm text-carelineBlue hover:text-carelineGreen">Upload Image</button>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Image</label>
-                    <input type="text" name="cards[${cardId}][image]" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="button" onclick="uploadImage('cards[${cardId}][image]')" 
-                            class="mt-2 text-sm text-blue-600 hover:text-blue-800">Upload Image</button>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Customer Name</label>
+                    <input type="text" name="cards[${cardId}][title]" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Description</label>
-                    <textarea name="cards[${cardId}][description]" rows="3" 
-                              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Link (optional)</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Position in Company <span class="text-xs text-gray-500">(e.g., CEO, Lilongwe Water Board)</span></label>
                     <input type="text" name="cards[${cardId}][link]" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Testimonial Description</label>
+                    <textarea name="cards[${cardId}][description]" rows="3" 
+                              class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue"></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Display Order</label>
-                    <input type="number" name="cards[${cardId}][order]" value="${cardCounter}" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Display Order</label>
+                    <input type="number" name="cards[${cardId}][order]" value="${cardIndex}" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
             </div>
         </div>
-    `;
+        `;
+    } else {
+        // Default structure for other sections
+        cardHtml = `
+        <div class="card-item border border-carelineGreen rounded-lg p-4 bg-carelinePaleWhite" data-card-id="${cardId}">
+            <div class="flex justify-between items-center mb-4">
+                <h4 class="font-semibold text-carelineBlue">Card ${cardIndex}</h4>
+                <button type="button" onclick="removeCard('${cardId}')" class="bg-carelineGreen hover:bg-carelineBrightGreen text-white px-3 py-1 rounded text-sm transition-colors">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Card Title</label>
+                    <input type="text" name="cards[${cardId}][title]" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Card Image</label>
+                    <input type="text" name="cards[${cardId}][image]" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                    <button type="button" onclick="uploadImage('cards[${cardId}][image]')" 
+                            class="mt-2 text-sm text-carelineBlue hover:text-carelineGreen">Upload Image</button>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Card Description</label>
+                    <textarea name="cards[${cardId}][description]" rows="3" 
+                              class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Card Link (optional)</label>
+                    <input type="text" name="cards[${cardId}][link]" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Display Order</label>
+                    <input type="number" name="cards[${cardId}][order]" value="${cardIndex}" 
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 text-carelineBlue focus:outline-none focus:ring-2 focus:ring-carelineBlue">
+                </div>
+            </div>
+        </div>
+        `;
+    }
     
     container.insertAdjacentHTML('beforeend', cardHtml);
 }

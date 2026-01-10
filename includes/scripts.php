@@ -1,5 +1,83 @@
-<script src="js/script.js"></script>
+<!-- Scroll to Top Button -->
+<button 
+  id="scrollToTopBtn" 
+  class="fixed bottom-12 right-8 bg-carelineBlue hover:bg-carelineGreen text-white p-4 rounded-full shadow-lg transition-all duration-300 opacity-0 pointer-events-none z-50 flex items-center justify-center group"
+  aria-label="Scroll to top"
+  onclick="scrollToTop()"
+>
+  <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+</button>
+
+<script src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>js/script.js" defer></script>
 <script>
+  // Scroll to Top Button Functionality
+  const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+  const sections = document.querySelectorAll('section');
+  
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+  
+  function toggleScrollButton() {
+    if (sections.length >= 3) {
+      // Get the third section (index 2)
+      const thirdSection = sections[2];
+      if (thirdSection) {
+        const thirdSectionTop = thirdSection.offsetTop;
+        const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Show button when scrolled past the second section (entering third section)
+        if (scrollPosition > thirdSectionTop - 100) {
+          scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          scrollToTopBtn.classList.add('opacity-100');
+        } else {
+          scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          scrollToTopBtn.classList.remove('opacity-100');
+        }
+      }
+    } else {
+      // Fallback: show after scrolling 500px if less than 3 sections
+      const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+      if (scrollPosition > 500) {
+        scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        scrollToTopBtn.classList.add('opacity-100');
+      } else {
+        scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        scrollToTopBtn.classList.remove('opacity-100');
+      }
+    }
+  }
+  
+  // Check on scroll
+  window.addEventListener('scroll', toggleScrollButton);
+  
+  // Check on page load
+  toggleScrollButton();
+
+  // Navbar Shadow on Scroll
+  const navbar = document.getElementById('navbar');
+  function toggleNavbarShadow() {
+    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+    if (navbar) {
+      if (scrollPosition > 50) {
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.remove('shadow-md');
+      }
+    }
+  }
+  
+  // Check on scroll
+  window.addEventListener('scroll', toggleNavbarShadow);
+  
+  // Check on page load
+  toggleNavbarShadow();
+
   const animatedElements = document.querySelectorAll(".animated");
 
   const observer = new IntersectionObserver(

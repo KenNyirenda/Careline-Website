@@ -30,16 +30,16 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
 ?>
 
 <?php if (isset($success)): ?>
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+    <div class="bg-carelinePaleWhite border border-carelineGreen text-carelineBlue px-4 py-3 rounded mb-4">
         <?php echo htmlspecialchars($success); ?>
     </div>
 <?php endif; ?>
 
 <!-- Hero Section -->
-<div class="bg-white rounded-lg shadow-md p-6 mb-6">
+<div class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-6">
     <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-semibold text-gray-800">Hero Section</h2>
-        <button onclick="toggleSection('hero')" class="text-gray-600 hover:text-gray-800">
+        <h2 class="text-xl font-semibold text-carelineBlue">Hero Section</h2>
+        <button onclick="toggleSection('hero')" class="text-gray-600 hover:text-carelineBlue">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -54,23 +54,23 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
             
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Hero Title</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Hero Title</label>
                     <input type="text" name="title" value="<?php echo htmlspecialchars($heroData['title'] ?? 'Contact Us'); ?>" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
                 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Breadcrumb</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Breadcrumb</label>
                     <input type="text" name="breadcrumb" value="<?php echo htmlspecialchars($heroData['breadcrumb'] ?? 'Home | About Us | Contact US'); ?>" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
             </div>
             
             <div class="mt-4 flex gap-2">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                <button type="submit" class="bg-carelineBlue hover:bg-carelineGreen text-white font-bold py-2 px-4 rounded">
                     Save Changes
                 </button>
-                <a href="../contact.php" target="_blank" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                <a href="../contact.php" target="_blank" class="bg-carelineGreen hover:bg-carelineBrightGreen text-white font-bold py-2 px-4 rounded">
                     Preview
                 </a>
             </div>
@@ -79,10 +79,10 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
 </div>
 
 <!-- Get in Touch Section -->
-<div class="bg-white rounded-lg shadow-md p-6 mb-6">
+<div class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-6">
     <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-semibold text-gray-800">Get in Touch Section</h2>
-        <button onclick="toggleSection('get_in_touch')" class="text-gray-600 hover:text-gray-800">
+        <h2 class="text-xl font-semibold text-carelineBlue">Get in Touch Section</h2>
+        <button onclick="toggleSection('get_in_touch')" class="text-gray-600 hover:text-carelineBlue">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -97,29 +97,29 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
             
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Section Title</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Section Title</label>
                     <input type="text" name="section_title" value="<?php echo htmlspecialchars($getInTouchData['section_title'] ?? 'Get in Touch'); ?>" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
                 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Heading</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Heading</label>
                     <input type="text" name="heading" value="<?php echo htmlspecialchars($getInTouchData['heading'] ?? 'Reach Out. We\'re Ready to Deliver'); ?>" 
-                           class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                 </div>
                 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <label class="block text-sm font-medium text-carelineBlue mb-2">Description</label>
                     <textarea name="description" rows="4" 
-                              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"><?php echo htmlspecialchars($getInTouchData['description'] ?? 'We\'re here to help whether you\'re booking a delivery...'); ?></textarea>
+                              class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue"><?php echo htmlspecialchars($getInTouchData['description'] ?? 'We\'re here to help whether you\'re booking a delivery...'); ?></textarea>
                 </div>
             </div>
             
             <div class="mt-4 flex gap-2">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                <button type="submit" class="bg-carelineBlue hover:bg-carelineGreen text-white font-bold py-2 px-4 rounded">
                     Save Changes
                 </button>
-                <a href="../contact.php#Our Values" target="_blank" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                <a href="../contact.php#Our Values" target="_blank" class="bg-carelineGreen hover:bg-carelineBrightGreen text-white font-bold py-2 px-4 rounded">
                     Preview
                 </a>
             </div>
@@ -128,10 +128,10 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
 </div>
 
 <!-- Contact Information Section -->
-<div class="bg-white rounded-lg shadow-md p-6 mb-6">
+<div class="bg-white rounded-lg shadow-md p-4 md:p-6 mb-6">
     <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-semibold text-gray-800">Contact Information</h2>
-        <button onclick="toggleSection('contact_info')" class="text-gray-600 hover:text-gray-800">
+        <h2 class="text-xl font-semibold text-carelineBlue">Contact Information</h2>
+        <button onclick="toggleSection('contact_info')" class="text-gray-600 hover:text-carelineBlue">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -146,64 +146,64 @@ $contactInfoData = $contactInfoContent ? json_decode($contactInfoContent['conten
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="space-y-4">
-                    <h3 class="font-semibold text-gray-700">Phone</h3>
+                    <h3 class="font-semibold text-carelineBlue">Phone</h3>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone 1</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Phone 1</label>
                         <input type="text" name="phone1" value="<?php echo htmlspecialchars($contactInfoData['phone1'] ?? '+265 992 353 009'); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone 2</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Phone 2</label>
                         <input type="text" name="phone2" value="<?php echo htmlspecialchars($contactInfoData['phone2'] ?? '+265 880 650 720'); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                 </div>
                 
                 <div class="space-y-4">
-                    <h3 class="font-semibold text-gray-700">Email</h3>
+                    <h3 class="font-semibold text-carelineBlue">Email</h3>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Email Address</label>
                         <input type="email" name="email" value="<?php echo htmlspecialchars($contactInfoData['email'] ?? 'Carelinecourier@logistics.com'); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                 </div>
                 
                 <div class="space-y-4">
-                    <h3 class="font-semibold text-gray-700">Location</h3>
+                    <h3 class="font-semibold text-carelineBlue">Location</h3>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Address</label>
                         <input type="text" name="address" value="<?php echo htmlspecialchars($contactInfoData['address'] ?? 'Limbe, Blantyre, Malawi'); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                 </div>
             </div>
             
             <div class="mt-6">
-                <h3 class="font-semibold text-gray-700 mb-4">Social Media Links</h3>
+                <h3 class="font-semibold text-carelineBlue mb-4">Social Media Links</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Facebook URL</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Facebook URL</label>
                         <input type="url" name="facebook_url" value="<?php echo htmlspecialchars($contactInfoData['facebook_url'] ?? ''); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Instagram URL</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">Instagram URL</label>
                         <input type="url" name="instagram_url" value="<?php echo htmlspecialchars($contactInfoData['instagram_url'] ?? ''); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp URL</label>
+                        <label class="block text-sm font-medium text-carelineBlue mb-2">WhatsApp URL</label>
                         <input type="url" name="whatsapp_url" value="<?php echo htmlspecialchars($contactInfoData['whatsapp_url'] ?? ''); ?>" 
-                               class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                               class="w-full border border-carelineGreen rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-carelineBlue">
                     </div>
                 </div>
             </div>
             
             <div class="mt-4 flex gap-2">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                <button type="submit" class="bg-carelineBlue hover:bg-carelineGreen text-white font-bold py-2 px-4 rounded">
                     Save Changes
                 </button>
-                <a href="../contact.php" target="_blank" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                <a href="../contact.php" target="_blank" class="bg-carelineGreen hover:bg-carelineBrightGreen text-white font-bold py-2 px-4 rounded">
                     Preview
                 </a>
             </div>

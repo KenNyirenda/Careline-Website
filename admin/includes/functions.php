@@ -113,7 +113,7 @@ function saveCard($sectionId, $cardData, $cardId = null) {
     if ($cardId) {
         // Update existing card
         $query = $conn->prepare("UPDATE cards SET card_title = ?, card_description = ?, card_image = ?, card_link = ?, display_order = ? WHERE id = ?");
-        $query->bind_param("sssiii", 
+        $query->bind_param("ssssii", 
             $cardData['title'], 
             $cardData['description'], 
             $cardData['image'], 
@@ -151,27 +151,90 @@ function deleteCard($cardId) {
 
 // Handle image upload
 function uploadImage($file, $folder = '') {
-    $uploadDir = UPLOAD_PATH . ($folder ? $folder . '/' : '');
-    
-    if (!file_exists($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
+    // Ensure UPLOAD_PATH is defined (should be defined in config.php)
+    if (!defined('UPLOAD_PATH')) {
+        // Fallback: calculate from admin/includes/ location
+        $rootPath = dirname(dirname(__DIR__));
+        $uploadDir = $rootPath . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR;
+    } else {
+        $uploadDir = UPLOAD_PATH;
     }
     
-    $fileName = time() . '_' . basename($file['name']);
+    // Add subfolder if specified (e.g., 'icons' for icons folder)
+    if ($folder) {
+        $uploadDir .= $folder . DIRECTORY_SEPARATOR;
+    }
+    
+    // Normalize path separators
+    $uploadDir = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $uploadDir);
+    
+    // Create directory if it doesn't exist
+    if (!file_exists($uploadDir)) {
+        if (!@mkdir($uploadDir, 0777, true)) {
+            return ['success' => false, 'message' => 'Failed to create upload directory. Path: ' . $uploadDir];
+        }
+    }
+    
+    // Check if directory is writable
+    if (!is_writable($uploadDir)) {
+        return ['success' => false, 'message' => 'Upload directory is not writable. Path: ' . $uploadDir];
+    }
+    
+    // Validate file
+    if (!isset($file['tmp_name']) || !is_uploaded_file($file['tmp_name'])) {
+        return ['success' => false, 'message' => 'Invalid file upload'];
+    }
+    
+    // Check file size (10MB limit)
+    if ($file['size'] > 10 * 1024 * 1024) {
+        return ['success' => false, 'message' => 'File size exceeds 10MB limit'];
+    }
+    
+    // Sanitize filename - preserve extension but clean name
+    $originalName = basename($file['name']);
+    $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+    $nameWithoutExt = preg_replace('/[^a-zA-Z0-9_-]/', '_', pathinfo($originalName, PATHINFO_FILENAME));
+    $fileName = time() . '_' . $nameWithoutExt . '.' . $extension;
     $targetFile = $uploadDir . $fileName;
     
-    $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-    $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    // Validate file type
+    $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
     
-    if (!in_array($imageFileType, $allowedTypes)) {
-        return ['success' => false, 'message' => 'Invalid file type'];
+    if (!in_array($extension, $allowedTypes)) {
+        return ['success' => false, 'message' => 'Invalid file type. Allowed: ' . implode(', ', $allowedTypes)];
     }
     
-    if (move_uploaded_file($file['tmp_name'], $targetFile)) {
-        return ['success' => true, 'filename' => $fileName, 'url' => UPLOAD_URL . ($folder ? $folder . '/' : '') . $fileName];
+    // Move uploaded file
+    if (@move_uploaded_file($file['tmp_name'], $targetFile)) {
+        // Verify file was actually moved
+        if (!file_exists($targetFile)) {
+            return ['success' => false, 'message' => 'File upload failed: file not found after move'];
+        }
+        
+        // Determine URL path
+        $urlPath = defined('UPLOAD_URL') ? UPLOAD_URL : 'images/';
+        if ($folder) {
+            $urlPath .= $folder . '/';
+        }
+        $urlPath .= $fileName;
+        
+        return [
+            'success' => true, 
+            'filename' => $fileName, 
+            'url' => $urlPath
+        ];
     }
     
-    return ['success' => false, 'message' => 'Upload failed'];
+    // Get last PHP error if move failed
+    $error = error_get_last();
+    $errorMsg = 'Failed to move uploaded file. ';
+    if ($error && strpos($error['message'], 'move_uploaded_file') !== false) {
+        $errorMsg .= $error['message'];
+    } else {
+        $errorMsg .= 'Check directory permissions. Path: ' . $targetFile;
+    }
+    
+    return ['success' => false, 'message' => $errorMsg];
 }
 ?>
 

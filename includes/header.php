@@ -3,15 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="format-detection" content="telephone=no" />
+  
+  <!-- Performance: DNS Prefetch and Preconnect -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  
+  <!-- Critical CSS loaded first -->
+  <link href="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>css/main.css" rel="stylesheet" />
+  <link href="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>input.css" rel="stylesheet" />
+  
+  <!-- Font Loading: Optimized with font-display swap -->
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link href="css/main.css" rel="stylesheet" />
-  <link href="input.css" rel="stylesheet" />
+  
+  <!-- Tailwind CSS loaded after fonts for better performance -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
   <style>
     .animated {
       opacity: 0;

@@ -44,40 +44,68 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - Careline CMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --careline-blue: hsl(259, 73%, 28%);
+            --careline-bright-blue: hsl(259, 73%, 35%);
+            --careline-green: hsl(168, 100%, 42%);
+            --careline-gradient-green: hsl(168, 60%, 42%);
+            --careline-bright-green: hsl(168, 100%, 47%);
+            --careline-white: hsl(0, 0%, 85%);
+            --careline-pale-white: hsla(0, 0%, 85%, 0.6);
+        }
+        .bg-carelineBlue { background-color: var(--careline-blue); }
+        .bg-carelineGreen { background-color: var(--careline-green); }
+        .bg-carelineBrightGreen { background-color: var(--careline-bright-green); }
+        .bg-carelinePaleWhite { background-color: var(--careline-pale-white); }
+        .text-carelineBlue { color: var(--careline-blue); }
+        .text-carelineGreen { color: var(--careline-green); }
+        .text-carelineBrightGreen { color: var(--careline-bright-green); }
+        .border-carelineBlue { border-color: var(--careline-blue); }
+        .border-carelineGreen { border-color: var(--careline-green); }
+        .hover\:bg-carelineGreen:hover { background-color: var(--careline-green); }
+        .hover\:bg-carelineBrightGreen:hover { background-color: var(--careline-bright-green); }
+        .hover\:text-carelineBlue:hover { color: var(--careline-blue); }
+        .focus\:ring-carelineBlue:focus { --tw-ring-color: var(--careline-blue); }
+        .focus\:ring-carelineGreen:focus { --tw-ring-color: var(--careline-green); }
+    </style>
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="bg-carelinePaleWhite flex items-center justify-center min-h-screen">
     <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Careline CMS</h1>
-        <h2 class="text-xl text-center mb-8 text-gray-600">Admin Login</h2>
+        <div class="flex justify-center mb-6">
+            <img 
+                src="../images/icons/Careline logo horizontal blue.svg" 
+                alt="Careline Logo" 
+                class="h-8 w-auto"
+            >
+        </div>
+        <h1 class="text-3xl font-bold text-center mb-2 text-carelineBlue">Careline CMS</h1>
+        <!-- <h2 class="text-xl text-center mb-8 text-carelineBlue opacity-75">Admin Login</h2> -->
         
         <?php if ($error): ?>
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <div class="bg-carelinePaleWhite border border-carelineGreen text-carelineBlue px-4 py-3 rounded mb-4">
                 <?php echo htmlspecialchars($error); ?>
             </div>
         <?php endif; ?>
         
         <form method="POST" action="">
             <div class="mb-4">
-                <label for="username" class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                <label for="username" class="block text-carelineBlue text-sm font-bold mb-2">Username</label>
                 <input type="text" id="username" name="username" required
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    class="shadow appearance-none border border-carelineGreen rounded w-full py-2 px-3 text-carelineBlue leading-tight focus:outline-none focus:ring-2 focus:ring-carelineBlue">
             </div>
             
             <div class="mb-6">
-                <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                <label for="password" class="block text-carelineBlue text-sm font-bold mb-2">Password</label>
                 <input type="password" id="password" name="password" required
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    class="shadow appearance-none border border-carelineGreen rounded w-full py-2 px-3 text-carelineBlue leading-tight focus:outline-none focus:ring-2 focus:ring-carelineBlue">
             </div>
             
             <button type="submit" 
-                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full focus:outline-none focus:shadow-outline">
+                class="bg-carelineBlue hover:bg-carelineGreen text-white font-bold py-2 px-4 rounded w-full focus:outline-none focus:ring-2 focus:ring-carelineGreen transition-colors duration-300">
                 Login
             </button>
         </form>
-        
-        <p class="text-center text-sm text-gray-600 mt-4">
-            Default: admin / admin123
-        </p>
     </div>
 </body>
 </html>
