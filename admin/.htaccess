@@ -1,11 +1,18 @@
+# Prevent directory listing
+Options -Indexes
+
 # Protect admin directory
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /Careline%20Website/Careline-Website/admin/
+    
+    # Admin routing - if accessing /admin with no file, route to index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^$ index.php [L,QSA]
 </IfModule>
 
-# Custom 404 Error Page for admin
-ErrorDocument 404 /Careline%20Website/Careline-Website/404.php
+# Custom 404 Error Page for admin (absolute path from document root)
+ErrorDocument 404 /404.php
 
 # Prevent directory listing
 Options -Indexes

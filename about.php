@@ -22,7 +22,7 @@ $valuesSection = getSectionWithCards('about', 'values');
     <div class="absolute inset-0 bg-black/70"></div>
 
     <div class="relative z-10 flex flex-col h-full w-full">
-      <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
+      <div class="max-w-7xl mx-auto md:px-10 w-full">
         <div class="animated flex flex-col w-full space-y-5 my-auto mt-20">
           <h1 class="text-5xl font-bold text-white text-center"><?php echo getContent('about', 'hero', 'title', 'About Us'); ?></h1>
           <p class="text-white text-center"><?php echo getContent('about', 'hero', 'breadcrumb', 'Home | About Us'); ?></p>

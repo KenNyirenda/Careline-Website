@@ -1,6 +1,28 @@
 <?php
+// Enable error reporting temporarily for debugging
+// In production, set display_errors to 0 and log errors instead
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+error_reporting(E_ALL);
+
 $pageTitle = 'Contact Us';
+
+// Include path configuration first
+if (file_exists(__DIR__ . '/config/paths.php')) {
+    require_once __DIR__ . '/config/paths.php';
+}
+
 include 'includes/content-loader.php';
+
+// Ensure BASE_PATH is defined
+if (!defined('BASE_PATH')) {
+    if (file_exists(__DIR__ . '/config/paths.php')) {
+        require_once __DIR__ . '/config/paths.php';
+    } else {
+        define('BASE_PATH', '');
+    }
+}
+$basePath = defined('BASE_PATH_404') ? BASE_PATH_404 : (defined('BASE_PATH') ? BASE_PATH : '');
 
 // Handle form submission
 $formMessage = '';
@@ -40,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_form'])) {
             $formError = 'Mail function is not available on this server. Please contact the administrator.';
         } else {
             // Prepare email
-            $to = 'connect.renova@gmail.com';
+            $to = 'info@carelinecouriermw.com';
             $subject = 'New Contact Form Submission - Careline Website';
             
             // Email body
@@ -71,33 +93,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_form'])) {
             // Save to database as backup (even if email fails)
             $savedToDB = false;
             if (function_exists('getContentDB')) {
-                $conn = getContentDB();
-                if ($conn) {
-                    // Create contact_messages table if it doesn't exist
-                    $conn->query("CREATE TABLE IF NOT EXISTS contact_messages (
-                        id INT AUTO_INCREMENT PRIMARY KEY,
-                        first_name VARCHAR(100) NOT NULL,
-                        surname VARCHAR(100) NOT NULL,
-                        email VARCHAR(255) NOT NULL,
-                        phone VARCHAR(50) NOT NULL,
-                        message TEXT NOT NULL,
-                        ip_address VARCHAR(45),
-                        email_sent TINYINT(1) DEFAULT 0,
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                    )");
-                    
-                    // Save message to database
-                    $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
-                    $emailSentStatus = $mailSent ? 1 : 0;
-                    
-                    $stmt = $conn->prepare("INSERT INTO contact_messages (first_name, surname, email, phone, message, ip_address, email_sent) VALUES (?, ?, ?, ?, ?, ?, ?)");
-                    if ($stmt) {
-                        $stmt->bind_param("ssssssi", $firstName, $surname, $email, $phone, $message, $ipAddress, $emailSentStatus);
-                        if ($stmt->execute()) {
-                            $savedToDB = true;
+                try {
+                    $conn = getContentDB();
+                    if ($conn && !$conn->connect_error) {
+                        // Create contact_messages table if it doesn't exist
+                        @$conn->query("CREATE TABLE IF NOT EXISTS contact_messages (
+                            id INT AUTO_INCREMENT PRIMARY KEY,
+                            first_name VARCHAR(100) NOT NULL,
+                            surname VARCHAR(100) NOT NULL,
+                            email VARCHAR(255) NOT NULL,
+                            phone VARCHAR(50) NOT NULL,
+                            message TEXT NOT NULL,
+                            ip_address VARCHAR(45),
+                            email_sent TINYINT(1) DEFAULT 0,
+                            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                        )");
+                        
+                        // Save message to database
+                        $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
+                        $emailSentStatus = $mailSent ? 1 : 0;
+                        
+                        $stmt = @$conn->prepare("INSERT INTO contact_messages (first_name, surname, email, phone, message, ip_address, email_sent) VALUES (?, ?, ?, ?, ?, ?, ?)");
+                        if ($stmt) {
+                            $stmt->bind_param("ssssssi", $firstName, $surname, $email, $phone, $message, $ipAddress, $emailSentStatus);
+                            if (@$stmt->execute()) {
+                                $savedToDB = true;
+                            }
+                            $stmt->close();
                         }
-                        $stmt->close();
                     }
+                } catch (Exception $e) {
+                    // Silently fail database save - don't break the form
+                    error_log("Contact form database error: " . $e->getMessage());
                 }
             }
             
@@ -123,13 +150,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_form'])) {
     }
 }
 
-include 'includes/header.php';
-include 'includes/nav.php';
+// Include header and nav with error handling
+try {
+    include 'includes/header.php';
+    include 'includes/nav.php';
+} catch (Exception $e) {
+    error_log("Contact page include error: " . $e->getMessage());
+    // Fallback - minimal HTML if includes fail
+    die("Error loading page. Please check error logs or contact administrator.");
+}
 
-// Load content from database
-$heroContent = getSectionContent('contact', 'hero');
-$getInTouchContent = getSectionContent('contact', 'get_in_touch');
-$contactInfoContent = getSectionContent('contact', 'contact_info');
+// Load content from database (with error handling)
+$heroContent = [];
+$getInTouchContent = [];
+$contactInfoContent = [];
+
+try {
+    if (function_exists('getSectionContent')) {
+        $heroContent = getSectionContent('contact', 'hero') ?: [];
+        $getInTouchContent = getSectionContent('contact', 'get_in_touch') ?: [];
+        $contactInfoContent = getSectionContent('contact', 'contact_info') ?: [];
+    }
+} catch (Exception $e) {
+    error_log("Contact page content loading error: " . $e->getMessage());
+    // Continue with empty arrays as fallback
+}
 ?>
 
 <section id="hero">
@@ -144,7 +189,7 @@ $contactInfoContent = getSectionContent('contact', 'contact_info');
     <div class="absolute inset-0 bg-black/70"></div>
 
     <div class="relative z-10 flex flex-col h-full w-full">
-      <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
+      <div class="max-w-7xl mx-auto md:px-10 w-full">
         <div class="animated flex flex-col w-full space-y-5 my-auto mt-20">
           <h1 class="text-5xl font-bold text-white text-center">
             <?php echo getContent('contact', 'hero', 'title', 'Contact Us'); ?>
@@ -244,7 +289,7 @@ $contactInfoContent = getSectionContent('contact', 'contact_info');
     <div
       class="animated border-2 border-carelineGreen max-w-[700px] mx-auto rounded-3xl"
     >
-    <form method="POST" action="#Form" class="px-10 py-7">
+    <form method="POST" action="<?php echo htmlspecialchars(($_SERVER['REQUEST_URI'] ?? 'contact') . '#Form'); ?>" class="px-10 py-7">
       <input type="hidden" name="contact_form" value="1">
       
       <div>

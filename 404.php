@@ -2,18 +2,23 @@
 http_response_code(404);
 $pageTitle = '404 - Page Not Found';
 
+// Include path configuration if available
+if (file_exists(__DIR__ . '/config/paths.php')) {
+    require_once __DIR__ . '/config/paths.php';
+}
+
 // Determine base path - check if we're in admin directory
-// Since 404.php is always in root, use absolute paths for includes to avoid path issues
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
-
-// Check if the original request URI contains /admin/ 
-$isAdmin = (strpos($requestUri, '/admin/') !== false || strpos($requestUri, '\\admin\\') !== false);
-
-// For URLs/links, use relative path
+$isAdmin = (strpos($requestUri, '/admin/') !== false || strpos($requestUri, 'admin/') !== false);
 $basePath = $isAdmin ? '../' : '';
 
 // Set base path for includes (URLs only)
-define('BASE_PATH_404', $basePath);
+if (!defined('BASE_PATH_404')) {
+    define('BASE_PATH_404', $basePath);
+}
+
+// Use the defined base path or fallback
+$basePath = defined('BASE_PATH_404') ? BASE_PATH_404 : (defined('BASE_PATH') ? BASE_PATH : '');
 
 // Use absolute paths for includes to ensure they always work
 $includesPath = __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR;
@@ -46,13 +51,13 @@ include $includesPath . 'nav.php';
       <!-- Action Buttons -->
       <div class="flex flex-col md:flex-row gap-5 justify-center items-center mb-12">
         <a
-          href="<?php echo $basePath; ?>index.php"
+          href="<?php echo $basePath; ?>"
           class="bg-carelineGreen hover:bg-carelineBrightGreen text-white font-semibold py-4 px-8 rounded-full transition-colors duration-300"
         >
           Go to Homepage
         </a>
         <a
-          href="<?php echo $basePath; ?>contact.php"
+          href="<?php echo $basePath; ?>contact"
           class="border-2 border-carelineBlue hover:bg-carelineBlue text-carelineBlue hover:text-white font-semibold py-4 px-8 rounded-full transition-colors duration-300"
         >
           Contact Us
@@ -66,19 +71,19 @@ include $includesPath . 'nav.php';
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
-            href="<?php echo $basePath; ?>index.php"
+            href="<?php echo $basePath; ?>"
             class="bg-white hover:bg-carelineGreen hover:text-white p-4 rounded-xl transition-colors duration-300 text-carelineBlue font-medium"
           >
             Home
           </a>
           <a
-            href="<?php echo $basePath; ?>about.php"
+            href="<?php echo $basePath; ?>about"
             class="bg-white hover:bg-carelineGreen hover:text-white p-4 rounded-xl transition-colors duration-300 text-carelineBlue font-medium"
           >
             About Us
           </a>
           <a
-            href="<?php echo $basePath; ?>contact.php"
+            href="<?php echo $basePath; ?>contact"
             class="bg-white hover:bg-carelineGreen hover:text-white p-4 rounded-xl transition-colors duration-300 text-carelineBlue font-medium"
           >
             Contact Us

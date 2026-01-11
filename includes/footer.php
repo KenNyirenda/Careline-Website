@@ -1,3 +1,14 @@
+<?php
+// Ensure BASE_PATH is defined
+if (!defined('BASE_PATH')) {
+    if (file_exists(__DIR__ . '/../config/paths.php')) {
+        require_once __DIR__ . '/../config/paths.php';
+    } else {
+        define('BASE_PATH', '');
+    }
+}
+$basePath = defined('BASE_PATH_404') ? BASE_PATH_404 : (defined('BASE_PATH') ? BASE_PATH : '');
+?>
 <footer>
   <div class="bg-carelineBlue p-10 py-20 w-full">
     <div class="max-w-7xl mx-auto px-5 md:px-10">
@@ -5,7 +16,7 @@
         <div class="animated flex flex-col mx-auto md:mx-0">
           <img
             class="w-52"
-            src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>images/icons/Careline logo horizontal green.svg"
+            src="<?php echo $basePath; ?>images/icons/Careline logo horizontal green.svg"
             alt="careline Logo"
             loading="lazy"
           />
@@ -22,21 +33,20 @@
           >
             Useful Links
           </h2>
-          <?php $base = defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>
-          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>index.php"> Home </a>
-          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>about.php">
+          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>"> Home </a>
+          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>about">
             About us
           </a>
           <a
             class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300"
-            href="<?php echo $base; ?>about.php#Expertise"
+            href="<?php echo $base; ?>about#Expertise"
           >
             Our Expertise
           </a>
-          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>index.php#Testimonials">
+          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>#Testimonials">
             Testimonials
           </a>
-          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>contact.php">
+          <a class="text-white text-center md:text-left hover:text-carelineGreen transition-colors duration-300" href="<?php echo $base; ?>contact">
             Contact Us
           </a>
         </div>
@@ -68,21 +78,21 @@
               class="bg-white h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-300 transform hover:scale-110"
               target="_blank"
             >
-              <img src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>images/icons/facebook.png" class="w-1/2" alt="Facebook" loading="lazy" />
+              <img src="<?php echo $basePath; ?>images/icons/facebook.png" class="w-1/2" alt="Facebook" loading="lazy" />
             </a>
             <a
               href="<?php echo htmlspecialchars($contactInfo['instagram_url'] ?? ''); ?>"
               class="bg-white h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-300 transform hover:scale-110"
               target="_blank"
             >
-              <img src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>images/icons/instagram.png" class="w-1/2" alt="Instagram" loading="lazy" />
+              <img src="<?php echo $basePath; ?>images/icons/instagram.png" class="w-1/2" alt="Instagram" loading="lazy" />
             </a>
             <a
               href="<?php echo htmlspecialchars($contactInfo['whatsapp_url'] ?? ''); ?>"
               class="bg-white h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-300 transform hover:scale-110"
               target="_blank"
             >
-              <img src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>images/icons/whatsapp.png" class="w-1/2" alt="WhatsApp" loading="lazy" />
+              <img src="<?php echo $basePath; ?>images/icons/whatsapp.png" class="w-1/2" alt="WhatsApp" loading="lazy" />
             </a>
           </div>
         </div>

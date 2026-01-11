@@ -21,7 +21,7 @@ if (empty($ctaContent) && $pageName !== 'home') {
 <!-- Call to Action -->
 <section id="call-to-action">
   <div
-    class="relative overflow-hidden bg-cover bg-center p-10 pb-32"
+    class="relative overflow-hidden bg-cover bg-center py-5 md:py-10 pb-20 md:pb-32"
     style="background-image: url('<?php echo htmlspecialchars($ctaContent['cta_image'] ?? 'images/cta image.jpg'); ?>')"
     aria-hidden="true"
   >
@@ -32,7 +32,7 @@ if (empty($ctaContent) && $pageName !== 'home') {
 
     <div class="relative z-10 flex flex-col h-full w-full">
       <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
-        <div class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-32">
+        <div class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-20 md:mt-32">
           <h1 class="text-5xl font-bold text-white text-center md:text-left">
             <?php echo htmlspecialchars($ctaContent['title'] ?? 'Your next delivery done right'); ?>
           </h1>
@@ -41,10 +41,10 @@ if (empty($ctaContent) && $pageName !== 'home') {
           </p>
           <div class="flex gap-10 justify-center md:justify-start">
             <a
-              class="bg-carelineGreen rounded-full py-4 text-center text-white w-42 font-semibold hover:bg-carelineBrightGreen transition-colors duration-300"
-              href="contact.php"
-              ><?php echo htmlspecialchars($ctaContent['button_text'] ?? 'Contact Us'); ?></a
-            >
+            class="bg-carelineGreen rounded-full py-4 text-center text-white w-42 font-semibold hover:bg-carelineBrightGreen transition-colors duration-300"
+            href="contact"
+            ><?php echo htmlspecialchars($ctaContent['button_text'] ?? 'Contact Us'); ?></a
+          >
           </div>
         </div>
       </div>

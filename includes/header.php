@@ -15,8 +15,19 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   
   <!-- Critical CSS loaded first -->
-  <link href="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>css/main.css" rel="stylesheet" />
-  <link href="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>input.css" rel="stylesheet" />
+  <?php 
+  // Ensure BASE_PATH is defined
+  if (!defined('BASE_PATH')) {
+      if (file_exists(__DIR__ . '/../config/paths.php')) {
+          require_once __DIR__ . '/../config/paths.php';
+      } else {
+          define('BASE_PATH', '');
+      }
+  }
+  $basePath = defined('BASE_PATH_404') ? BASE_PATH_404 : (defined('BASE_PATH') ? BASE_PATH : '');
+  ?>
+  <link href="<?php echo $basePath; ?>css/main.css" rel="stylesheet" />
+  <link href="<?php echo $basePath; ?>input.css" rel="stylesheet" />
   
   <!-- Font Loading: Optimized with font-display swap -->
   <link
@@ -36,6 +47,21 @@
     .animated.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Hamburger menu color - carelineBlue */
+    .hamburger-top,
+    .hamburger-middle,
+    .hamburger-bottom {
+      background-color: hsl(259, 73%, 28%) !important; /* carelineBlue */
+    }
+
+    /* Ensure hamburger menu is vertically centered */
+    #menu-btn.hamburger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
     }
 
     #testimonial-carousel-wrapper {

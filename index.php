@@ -40,12 +40,12 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
           >
             <a
               class="bg-carelineGreen md:mb-0 mb-5 py-4 px-6 rounded-[10px] text-white font-semibold text-center hover:bg-carelineBrightGreen transition-colors duration-300"
-              href="contact.php"
+              href="contact"
               >Book a delivery</a
             >
             <a
               class="border-2 border-carelineGreen py-4 px-6 rounded-[10px] text-white font-semibold text-center hover:bg-carelineGreen transition-colors duration-300"
-              href="contact.php"
+              href="contact"
               >Send a Parcel</a
             >
           </div>
@@ -56,7 +56,7 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
   </div>
   <!--Mobile-->
   <div
-    class="md:hidden relative overflow-hidden bg-cover bg-center p-10 pb-40"
+    class="md:hidden relative overflow-hidden bg-cover bg-center p-10 px-0 pb-32"
     style="background-image: url('<?php echo getContent('home', 'hero', 'hero_image_mobile', 'images/generate_a_high-quality_realistic.png'); ?>')"
     aria-hidden="true"
   >
@@ -66,7 +66,7 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
     <div class="relative z-10 flex flex-col h-full w-full">
       <div class="max-w-7xl mx-auto px-5 md:px-10 w-full">
         <div
-          class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-28 md:mt-40"
+          class="animated flex flex-col w-full md:w-1/2 space-y-5 my-auto mt-28 md:mt-32"
         >
           <h1 class="text-5xl font-bold text-white text-center md:text-left">
             <?php echo getContent('home', 'hero', 'title', 'Secure. Reliable. Delivered, with peace of mind.'); ?>
@@ -79,12 +79,12 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
           >
             <a
               class="bg-carelineGreen md:mb-0 mb-5 py-4 px-6 rounded-[10px] text-white font-semibold text-center hover:bg-carelineBrightGreen transition-colors duration-300"
-              href="contact.php"
+              href="contact"
               >Book a delivery</a
             >
             <a
               class="border-2 border-carelineGreen py-4 px-6 rounded-[10px] text-white font-semibold text-center hover:bg-carelineGreen transition-colors duration-300"
-              href="contact.php"
+              href="contact"
               >Send a Parcel</a
             >
           </div>
@@ -132,7 +132,7 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
               </p>
           <a
             class="bg-carelineBlue rounded-full py-4 px-10 text-center text-white w-54 font-semibold hover:bg-carelineGreen transition-colors duration-300"
-            href="about.php#Expertise"
+            href="about#Expertise"
             >Explore services</a
           >
         </div>
@@ -258,7 +258,7 @@ $testimonialsSection = getSectionWithCards('home', 'testimonials');
             </h2>
       </div>
       <!-- Carousel Container -->
-      <div class="relative mt-5 w-full">
+      <div class="relative mt-5 w-full px-0">
       <div id="testimonial-carousel-wrapper" class="overflow-hidden w-full">
             <div id="testimonial-carousel" class="flex transition-transform duration-500 ease-in-out gap-5 justify-center md:justify-start">
               <?php 

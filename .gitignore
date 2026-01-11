@@ -1,0 +1,29 @@
+# Database configuration (contains sensitive credentials)
+config/database-config.php
+
+# Error check and test files (should not be on production)
+error-check.php
+test-rewrite.php
+
+# Environment-specific files
+.env
+.env.local
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+error_log
+
+# Temporary files
+tmp/
+temp/

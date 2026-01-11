@@ -4,20 +4,34 @@
 // Get page content
 function getPageContent($pageName, $sectionName = null) {
     $conn = getDBConnection();
+    if (!$conn) {
+        error_log("getPageContent: Database connection failed");
+        return null;
+    }
     
     // Get page ID
-    $pageQuery = $conn->prepare("SELECT id FROM pages WHERE page_name = ?");
+    $pageQuery = @$conn->prepare("SELECT id FROM pages WHERE page_name = ?");
+    if (!$pageQuery) {
+        error_log("getPageContent: Failed to prepare query");
+        return null;
+    }
     $pageQuery->bind_param("s", $pageName);
-    $pageQuery->execute();
+    @$pageQuery->execute();
     $pageResult = $pageQuery->get_result();
     
-    if ($pageResult->num_rows === 0) {
+    if (!$pageResult || $pageResult->num_rows === 0) {
         // Create page if it doesn't exist
-        $insertPage = $conn->prepare("INSERT INTO pages (page_name, page_title) VALUES (?, ?)");
-        $pageTitle = ucfirst($pageName);
-        $insertPage->bind_param("ss", $pageName, $pageTitle);
-        $insertPage->execute();
-        $pageId = $conn->insert_id;
+        $insertPage = @$conn->prepare("INSERT INTO pages (page_name, page_title) VALUES (?, ?)");
+        if ($insertPage) {
+            $pageTitle = ucfirst($pageName);
+            $insertPage->bind_param("ss", $pageName, $pageTitle);
+            @$insertPage->execute();
+            $pageId = $conn->insert_id;
+        } else {
+            error_log("getPageContent: Failed to create page");
+            $conn->close();
+            return null;
+        }
     } else {
         $pageRow = $pageResult->fetch_assoc();
         $pageId = $pageRow['id'];
@@ -25,21 +39,34 @@ function getPageContent($pageName, $sectionName = null) {
     
     if ($sectionName) {
         // Get specific section
-        $sectionQuery = $conn->prepare("SELECT * FROM content_sections WHERE page_id = ? AND section_name = ?");
+        $sectionQuery = @$conn->prepare("SELECT * FROM content_sections WHERE page_id = ? AND section_name = ?");
+        if (!$sectionQuery) {
+            error_log("getPageContent: Failed to prepare section query");
+            $conn->close();
+            return null;
+        }
         $sectionQuery->bind_param("is", $pageId, $sectionName);
-        $sectionQuery->execute();
+        @$sectionQuery->execute();
         $result = $sectionQuery->get_result();
+        $section = $result ? $result->fetch_assoc() : null;
         $conn->close();
-        return $result->fetch_assoc();
+        return $section;
     } else {
         // Get all sections for page
-        $sectionsQuery = $conn->prepare("SELECT * FROM content_sections WHERE page_id = ? ORDER BY display_order");
+        $sectionsQuery = @$conn->prepare("SELECT * FROM content_sections WHERE page_id = ? ORDER BY display_order");
+        if (!$sectionsQuery) {
+            error_log("getPageContent: Failed to prepare sections query");
+            $conn->close();
+            return [];
+        }
         $sectionsQuery->bind_param("i", $pageId);
-        $sectionsQuery->execute();
+        @$sectionsQuery->execute();
         $result = $sectionsQuery->get_result();
         $sections = [];
-        while ($row = $result->fetch_assoc()) {
-            $sections[$row['section_name']] = $row;
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $sections[$row['section_name']] = $row;
+            }
         }
         $conn->close();
         return $sections;
@@ -49,11 +76,20 @@ function getPageContent($pageName, $sectionName = null) {
 // Save page content
 function savePageContent($pageName, $sectionName, $contentData, $sectionType = 'text') {
     $conn = getDBConnection();
+    if (!$conn) {
+        error_log("savePageContent: Database connection failed");
+        return false;
+    }
     
     // Get or create page
-    $pageQuery = $conn->prepare("SELECT id FROM pages WHERE page_name = ?");
+    $pageQuery = @$conn->prepare("SELECT id FROM pages WHERE page_name = ?");
+    if (!$pageQuery) {
+        error_log("savePageContent: Failed to prepare page query");
+        $conn->close();
+        return false;
+    }
     $pageQuery->bind_param("s", $pageName);
-    $pageQuery->execute();
+    @$pageQuery->execute();
     $pageResult = $pageQuery->get_result();
     
     if ($pageResult->num_rows === 0) {
@@ -94,13 +130,24 @@ function savePageContent($pageName, $sectionName, $contentData, $sectionType = '
 // Get cards for a section
 function getSectionCards($sectionId) {
     $conn = getDBConnection();
-    $query = $conn->prepare("SELECT * FROM cards WHERE section_id = ? ORDER BY display_order");
+    if (!$conn) {
+        error_log("getSectionCards: Database connection failed");
+        return [];
+    }
+    $query = @$conn->prepare("SELECT * FROM cards WHERE section_id = ? ORDER BY display_order");
+    if (!$query) {
+        error_log("getSectionCards: Failed to prepare query");
+        $conn->close();
+        return [];
+    }
     $query->bind_param("i", $sectionId);
-    $query->execute();
+    @$query->execute();
     $result = $query->get_result();
     $cards = [];
-    while ($row = $result->fetch_assoc()) {
-        $cards[] = $row;
+    if ($result) {
+        while ($row = $result->fetch_assoc()) {
+            $cards[] = $row;
+        }
     }
     $conn->close();
     return $cards;
@@ -109,10 +156,19 @@ function getSectionCards($sectionId) {
 // Save card
 function saveCard($sectionId, $cardData, $cardId = null) {
     $conn = getDBConnection();
+    if (!$conn) {
+        error_log("saveCard: Database connection failed");
+        return false;
+    }
     
     if ($cardId) {
         // Update existing card
-        $query = $conn->prepare("UPDATE cards SET card_title = ?, card_description = ?, card_image = ?, card_link = ?, display_order = ? WHERE id = ?");
+        $query = @$conn->prepare("UPDATE cards SET card_title = ?, card_description = ?, card_image = ?, card_link = ?, display_order = ? WHERE id = ?");
+        if (!$query) {
+            error_log("saveCard: Failed to prepare update query");
+            $conn->close();
+            return false;
+        }
         $query->bind_param("ssssii", 
             $cardData['title'], 
             $cardData['description'], 
@@ -123,7 +179,12 @@ function saveCard($sectionId, $cardData, $cardId = null) {
         );
     } else {
         // Insert new card
-        $query = $conn->prepare("INSERT INTO cards (section_id, card_title, card_description, card_image, card_link, display_order) VALUES (?, ?, ?, ?, ?, ?)");
+        $query = @$conn->prepare("INSERT INTO cards (section_id, card_title, card_description, card_image, card_link, display_order) VALUES (?, ?, ?, ?, ?, ?)");
+        if (!$query) {
+            error_log("saveCard: Failed to prepare insert query");
+            $conn->close();
+            return false;
+        }
         $query->bind_param("issssi", 
             $sectionId, 
             $cardData['title'], 
@@ -134,19 +195,33 @@ function saveCard($sectionId, $cardData, $cardId = null) {
         );
     }
     
-    $query->execute();
+    $success = @$query->execute();
+    if (!$success) {
+        error_log("saveCard: Query execution failed: " . $conn->error);
+    }
+    $query->close();
     $conn->close();
-    return true;
+    return $success;
 }
 
 // Delete card
 function deleteCard($cardId) {
     $conn = getDBConnection();
-    $query = $conn->prepare("DELETE FROM cards WHERE id = ?");
+    if (!$conn) {
+        error_log("deleteCard: Database connection failed");
+        return false;
+    }
+    $query = @$conn->prepare("DELETE FROM cards WHERE id = ?");
+    if (!$query) {
+        error_log("deleteCard: Failed to prepare query");
+        $conn->close();
+        return false;
+    }
     $query->bind_param("i", $cardId);
-    $query->execute();
+    $success = @$query->execute();
+    $query->close();
     $conn->close();
-    return true;
+    return $success;
 }
 
 // Handle image upload

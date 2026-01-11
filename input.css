@@ -18,7 +18,7 @@
     left: 0;
     width: 24px;
     height: 2px;
-    background-color: rgb(255, 255, 255);
+    background-color: hsl(259, 73%, 28%); /* carelineBlue */
     display: block;
     transform: rotate(0);
     transition: all 0.5s;

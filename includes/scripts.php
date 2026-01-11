@@ -10,7 +10,18 @@
   </svg>
 </button>
 
-<script src="<?php echo defined('BASE_PATH_404') ? BASE_PATH_404 : ''; ?>js/script.js" defer></script>
+<?php
+// Ensure BASE_PATH is defined
+if (!defined('BASE_PATH')) {
+    if (file_exists(__DIR__ . '/../config/paths.php')) {
+        require_once __DIR__ . '/../config/paths.php';
+    } else {
+        define('BASE_PATH', '');
+    }
+}
+$basePath = defined('BASE_PATH_404') ? BASE_PATH_404 : (defined('BASE_PATH') ? BASE_PATH : '');
+?>
+<script src="<?php echo $basePath; ?>js/script.js" defer></script>
 <script>
   // Scroll to Top Button Functionality
   const scrollToTopBtn = document.getElementById('scrollToTopBtn');

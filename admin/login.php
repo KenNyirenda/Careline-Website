@@ -1,40 +1,63 @@
 <?php
-require_once 'config/config.php';
+// Error handling
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+error_reporting(E_ALL);
 
-// Redirect if already logged in
-if (isLoggedIn()) {
-    header('Location: index.php');
-    exit;
-}
-
-$error = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = sanitizeInput($_POST['username']);
-    $password = $_POST['password'];
+try {
+    require_once __DIR__ . '/config/config.php';
     
-    $conn = getDBConnection();
-    $query = $conn->prepare("SELECT id, username, password FROM admin_users WHERE username = ?");
-    $query->bind_param("s", $username);
-    $query->execute();
-    $result = $query->get_result();
-    
-    if ($result->num_rows === 1) {
-        $user = $result->fetch_assoc();
-        if (password_verify($password, $user['password'])) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_user_id'] = $user['id'];
-            $_SESSION['admin_username'] = $user['username'];
-            header('Location: index.php');
-            exit;
-        } else {
-            $error = 'Invalid username or password';
-        }
-    } else {
-        $error = 'Invalid username or password';
+    // Initialize database on first access (if not already done)
+    if (function_exists('initDatabase') && defined('DB_HOST') && defined('DB_USER') && defined('DB_PASS') && defined('DB_NAME')) {
+        @initDatabase(); // Suppress errors, will log if fails
     }
-    
-    $conn->close();
+
+    // Redirect if already logged in
+    if (isLoggedIn()) {
+        header('Location: index.php');
+        exit;
+    }
+
+    $error = '';
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $username = sanitizeInput($_POST['username']);
+        $password = $_POST['password'];
+        
+        $conn = getDBConnection();
+        if (!$conn) {
+            $error = 'Database connection failed. Please contact administrator.';
+        } else {
+            $query = @$conn->prepare("SELECT id, username, password FROM admin_users WHERE username = ?");
+            if ($query) {
+                $query->bind_param("s", $username);
+                $query->execute();
+                $result = $query->get_result();
+                
+                if ($result && $result->num_rows === 1) {
+                    $user = $result->fetch_assoc();
+                    if (password_verify($password, $user['password'])) {
+                        $_SESSION['admin_logged_in'] = true;
+                        $_SESSION['admin_user_id'] = $user['id'];
+                        $_SESSION['admin_username'] = $user['username'];
+                        header('Location: index.php');
+                        exit;
+                    } else {
+                        $error = 'Invalid username or password';
+                    }
+                } else {
+                    $error = 'Invalid username or password';
+                }
+                $query->close();
+            } else {
+                $error = 'Database query failed. Please contact administrator.';
+            }
+            $conn->close();
+        }
+    }
+} catch (Exception $e) {
+    error_log("Login error: " . $e->getMessage());
+    $error = 'An error occurred. Please try again or contact administrator.';
 }
 ?>
 <!DOCTYPE html>

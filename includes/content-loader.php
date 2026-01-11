@@ -1,21 +1,37 @@
 <?php
 // Frontend content loader - connects frontend pages to database
 
-// Database configuration (same as admin)
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'careline_cms');
+// Include path configuration
+if (file_exists(__DIR__ . '/../config/paths.php')) {
+    require_once __DIR__ . '/../config/paths.php';
+}
+
+// Database configuration - Load from config if exists, otherwise use defaults
+if (file_exists(__DIR__ . '/../config/database-config.php')) {
+    require_once __DIR__ . '/../config/database-config.php';
+} else {
+    // Default configuration (works for both local and production)
+    // These can be overridden in database-config.php
+    if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+    if (!defined('DB_USER')) define('DB_USER', 'root');
+    if (!defined('DB_PASS')) define('DB_PASS', '');
+    if (!defined('DB_NAME')) define('DB_NAME', 'careline_cms');
+}
 
 // Get database connection
 function getContentDB() {
     static $conn = null;
     if ($conn === null) {
-        $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+        // Suppress errors to allow graceful fallback
+        $conn = @new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
         if ($conn->connect_error) {
             // If database doesn't exist, return null (fallback to static content)
+            // Don't display errors - just return null for graceful degradation
+            error_log("Database connection failed: " . $conn->connect_error);
             return null;
         }
+        // Set charset to UTF-8
+        $conn->set_charset("utf8mb4");
     }
     return $conn;
 }
@@ -101,38 +117,54 @@ function getSectionCardsFromDB($sectionId) {
 
 // Helper function to get content with fallback
 function getContent($pageName, $sectionName, $field, $default = '') {
-    $section = getPageContentFromDB($pageName, $sectionName);
-    if ($section && isset($section['content_data'][$field])) {
-        return htmlspecialchars($section['content_data'][$field]);
+    try {
+        $section = getPageContentFromDB($pageName, $sectionName);
+        if ($section && isset($section['content_data'][$field])) {
+            return htmlspecialchars($section['content_data'][$field]);
+        }
+    } catch (Exception $e) {
+        // Silently fall back to default if database error occurs
+        error_log("Content loading error: " . $e->getMessage());
     }
     return $default;
 }
 
 // Get all content for a section
 function getSectionContent($pageName, $sectionName) {
-    $section = getPageContentFromDB($pageName, $sectionName);
-    if ($section && isset($section['content_data'])) {
-        return $section['content_data'];
+    try {
+        $section = getPageContentFromDB($pageName, $sectionName);
+        if ($section && isset($section['content_data'])) {
+            return $section['content_data'];
+        }
+    } catch (Exception $e) {
+        // Silently fall back to empty array if database error occurs
+        error_log("Section content loading error: " . $e->getMessage());
     }
     return [];
 }
 
 // Get section with cards
 function getSectionWithCards($pageName, $sectionName) {
-    $section = getPageContentFromDB($pageName, $sectionName);
-    if (!$section) {
+    try {
+        $section = getPageContentFromDB($pageName, $sectionName);
+        if (!$section) {
+            return null;
+        }
+        
+        // content_data is already decoded in getPageContentFromDB()
+        // Only decode if it's still a string (shouldn't happen, but safety check)
+        if (is_string($section['content_data'])) {
+            $section['content_data'] = json_decode($section['content_data'], true);
+        }
+        
+        $section['cards'] = getSectionCardsFromDB($section['id']);
+        
+        return $section;
+    } catch (Exception $e) {
+        // Silently return null if database error occurs
+        error_log("Section with cards loading error: " . $e->getMessage());
         return null;
     }
-    
-    // content_data is already decoded in getPageContentFromDB()
-    // Only decode if it's still a string (shouldn't happen, but safety check)
-    if (is_string($section['content_data'])) {
-        $section['content_data'] = json_decode($section['content_data'], true);
-    }
-    
-    $section['cards'] = getSectionCardsFromDB($section['id']);
-    
-    return $section;
 }
 ?>
 

@@ -1,12 +1,33 @@
 <?php
-session_start();
+// Start output buffering to prevent headers already sent errors
+if (!ob_get_level()) {
+    ob_start();
+}
 
-// Base paths - Adjust these to match your server setup
-$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-$host = $_SERVER['HTTP_HOST'];
-$scriptPath = dirname(dirname($_SERVER['SCRIPT_NAME']));
-define('BASE_URL', $protocol . '://' . $host . $scriptPath . '/');
-define('ADMIN_URL', BASE_URL . 'admin/');
+// Start session only if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Include path configuration (if exists)
+if (file_exists(dirname(dirname(__DIR__)) . '/config/paths.php')) {
+    require_once dirname(dirname(__DIR__)) . '/config/paths.php';
+} else {
+    // Fallback: Auto-detect base paths
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'];
+    $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+    
+    // Calculate base URL (root of website)
+    if (!defined('BASE_URL')) {
+        define('BASE_URL', $protocol . '://' . $host . '/');
+    }
+    if (!defined('ADMIN_URL')) {
+        // Admin URL is always base_url + admin/
+        define('ADMIN_URL', $protocol . '://' . $host . '/admin/');
+    }
+}
+
 // Upload path - save to root images folder for frontend access
 // From admin/config/config.php, __DIR__ is admin/config/, so dirname(dirname(__DIR__)) is project root
 $rootPath = dirname(dirname(__DIR__));
@@ -25,7 +46,14 @@ function isLoggedIn() {
 // Require login
 function requireLogin() {
     if (!isLoggedIn()) {
-        header('Location: ' . ADMIN_URL . 'login.php');
+        // Get current protocol and host
+        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
+        $host = $_SERVER['HTTP_HOST'];
+        
+        // Build login URL - simpler approach
+        $loginUrl = $protocol . '://' . $host . '/admin/login.php';
+        
+        header('Location: ' . $loginUrl);
         exit;
     }
 }
@@ -39,5 +67,3 @@ function getCurrentPage() {
 function sanitizeInput($data) {
     return htmlspecialchars(strip_tags(trim($data)));
 }
-?>
-
